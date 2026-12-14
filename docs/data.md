@@ -15,7 +15,7 @@ The trainer takes two local JSONL manifests, one for training and one for valida
 
 **General** has 1,497,344 training entries from 1,228,003 distinct source records. Portraits account for about 20% of the samples. Validation uses 2,000 separate Unsplash photographs. **Face** uses a separate set of 455 validation frames.
 
-The links above lead to the source projects. See the [Unsplash dataset schema and access instructions](https://github.com/unsplash/datasets) and the [HDTF preprocessing instructions](https://github.com/MRzzm/HDTF) before preparing the images. We distribute the code, trained weights and [six sample inputs](../examples/README.md), including one resized HDTF validation frame. The full datasets and local split manifests are not bundled. Different selections will change training results.
+The links above lead to the source projects. See the [Unsplash dataset schema and access instructions](https://github.com/unsplash/datasets) and the [HDTF preprocessing instructions](https://github.com/MRzzm/HDTF) before preparing the images. We distribute the code, trained weights and [six sample inputs](../examples/README.md), including two resized HDTF validation frames. The full datasets and local split manifests are not bundled. Different selections will change training results.
 
 ## Prepare a General dataset
 

@@ -35,10 +35,10 @@
     "model": "face"
   },
   {
-    "label": "Side light",
-    "image": "sidelight.png",
-    "mask": "sidelight-mask.png",
-    "seed": 4005,
+    "label": "HDTF #387",
+    "image": "hdtf-387.png",
+    "mask": "hdtf-387-mask.png",
+    "seed": 39208,
     "model": "face"
   }
 ]

@@ -14,7 +14,7 @@ Hongyu Liu · Ziyu Wan · Wei Huang · Yibing Song · Xintong Han · Jing Liao
 
 ![Four consecutive completions of a mountain ridge, a sandstone arch and two masked portraits](docs/assets/pdgan-preview.png)
 
-*Each row keeps the image and mask fixed. In HDTF #454, the mask covers the whole face (17.8% of the image), so both the eyes and mouth can change. In Side light, only the area around the lips changes. [Images, masks, seeds and credits](examples/README.md).*
+*Each row keeps the image and mask fixed. Compare the two portraits. HDTF #454 masks the entire face (17.8% of the image). HDTF #387 masks just the mouth (2.4%), keeping the eyes and cheeks fixed. [Images, masks, seeds and credits](examples/README.md).*
 
 PD-GAN fills a missing region in several plausible ways. It keeps the visible pixels fixed and uses a random vector to vary the content inside the hole. This release includes two trained models, an interactive editor, and the training and inference code for both models.
 

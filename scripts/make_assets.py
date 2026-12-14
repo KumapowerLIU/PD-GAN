@@ -20,7 +20,7 @@ from pdgan.inference import _composite, _prepare
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 ASSETS = ROOT / "docs" / "assets"
-HIGHLIGHTS = ("Sunset ridge", "Sandstone arch", "HDTF #454", "Side light")
+HIGHLIGHTS = ("Sunset ridge", "Sandstone arch", "HDTF #454", "HDTF #387")
 
 
 def montage(rows: list[list[Image.Image]]) -> Image.Image:

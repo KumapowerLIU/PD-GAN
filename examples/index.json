@@ -28,10 +28,10 @@
     "model": "general"
   },
   {
-    "label": "A smile",
-    "image": "smile.png",
-    "mask": "smile-mask.png",
-    "seed": 7148,
+    "label": "HDTF #454",
+    "image": "hdtf-454.png",
+    "mask": "hdtf-454-mask.png",
+    "seed": 45506,
     "model": "face"
   },
   {

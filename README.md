@@ -14,7 +14,7 @@ Hongyu Liu · Ziyu Wan · Wei Huang · Yibing Song · Xintong Han · Jing Liao
 
 ![Four consecutive completions of a mountain ridge, a sandstone arch and two masked portraits](docs/assets/pdgan-preview.png)
 
-*Each row keeps the image and mask fixed. Compare the mountain skyline, the shape of the arch and the expressions in the two portraits. [Images, masks, seeds and credits](examples/README.md).*
+*Each row keeps the image and mask fixed. In HDTF #454, the mask covers the whole face (17.8% of the image), so both the eyes and mouth can change. In Side light, only the area around the lips changes. [Images, masks, seeds and credits](examples/README.md).*
 
 PD-GAN fills a missing region in several plausible ways. It keeps the visible pixels fixed and uses a random vector to vary the content inside the hole. This release includes two trained models, an interactive editor, and the training and inference code for both models.
 
@@ -57,9 +57,9 @@ from PIL import Image
 from pdgan import load_model
 
 model = load_model("face", device="cpu")
-image = Image.open("examples/smile.png")
-mask = Image.open("examples/smile-mask.png")
-for seed, result in enumerate(model.generate(image, mask, seed=7148, count=4), 7148):
+image = Image.open("examples/hdtf-454.png")
+mask = Image.open("examples/hdtf-454-mask.png")
+for seed, result in enumerate(model.generate(image, mask, seed=45506, count=4), 45506):
     result.save(f"portrait-{seed}.png")
 ```
 

@@ -256,8 +256,8 @@ def painted_mask(value: str, revision: str) -> Image.Image:
 
 
 def sample_mask(model: str, rng: random.Random) -> Image.Image:
-    from pdgan_pconv.face_masks import FaceGeometry, face_mask
-    from pdgan_pconv.masks import random_mask
+    from pdgan_data.face_masks import FaceGeometry, face_mask
+    from pdgan_data.masks import random_mask
 
     if model == "face":
         # Centered portrait template. No detector or face data is sent to a third party.

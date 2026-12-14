@@ -69,8 +69,8 @@ Check `*.report.json` and `*.rejected.jsonl` alongside the accepted rows. The de
 
 | Recipe | Online mask distribution |
 | --- | --- |
-| [General](../src/pdgan_pconv/masks.py) | Rectangles, free-form strokes or both. Accept holes covering 10–40% of the frame. |
-| [Face](../src/pdgan_pconv/face_masks.py) | Equal probability for eyes, nose, mouth, half face and full face. Jitter and clip each shape to the face oval. |
+| [General](../src/pdgan_data/masks.py) | Rectangles, free-form strokes or both. Accept holes covering 10–40% of the frame. |
+| [Face](../src/pdgan_data/face_masks.py) | Equal probability for eyes, nose, mouth, half face and full face. Jitter and clip each shape to the face oval. |
 
 The mask samplers return `True` inside the hole. The dataset inverts this once so that `valid=True` means an observed pixel throughout the model. The original visible pixels are copied into every completion.
 

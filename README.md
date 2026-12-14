@@ -102,7 +102,7 @@ After [preparing the image lists](docs/data.md), run the General recipe from the
 ```bash
 python -m pip install -e '.[train]'
 python scripts/prepare_weights.py
-python -m pdgan_stage2.completed_train --config configs/general.json --output runs/general
+pdgan train --config configs/general.json --output runs/general
 ```
 
 [**Training guide**](docs/training.md) covers both recipes, a one-update check, optimizer settings, loss equations, checkpoint retention, resume and export. [**Data and masks**](docs/data.md) lists the source projects, sampling proportions and portrait annotation commands.

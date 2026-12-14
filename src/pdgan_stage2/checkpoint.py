@@ -25,7 +25,7 @@ def atomic_json(path: Path, value: dict) -> None:
 
 def source_signature():
     result = {}
-    for package in ("pdgan_pconv", "pdgan_stage2"):
+    for package in ("pdgan_data", "pdgan_stage2"):
         directory = Path(__file__).parent.parent / package
         for path in sorted(directory.glob("*.py")):
             result[f"{package}/{path.name}"] = hashlib.sha256(path.read_bytes()).hexdigest()

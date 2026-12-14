@@ -12,8 +12,8 @@ import torch
 from PIL import Image
 from torch import nn
 
-from pdgan_pconv.data import EpochMicrobatches, IndexedImages
-from pdgan_pconv.face_masks import FACE_MASK_KINDS, FaceGeometry, face_mask
+from pdgan_data.data import EpochMicrobatches, IndexedImages
+from pdgan_data.face_masks import FACE_MASK_KINDS, FaceGeometry, face_mask
 from pdgan_stage2.checkpoint import restore, save
 from pdgan_stage2.completed_global import GlobalSettings
 from pdgan_stage2.completed_hinge import (

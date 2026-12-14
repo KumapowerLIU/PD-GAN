@@ -65,3 +65,27 @@ def test_bad_bundle(tmp_path, monkeypatch):
         _resolve("general")
     with pytest.raises(ValueError, match="EMA"):
         load_model(path)
+
+
+def test_train_cli(monkeypatch):
+    import sys
+
+    from pdgan import cli
+    from pdgan_stage2 import train
+
+    calls = []
+    monkeypatch.setattr(train, "run", calls.append)
+    flags = ["pdgan", "train", "--config", "configs/face.json", "--output", "runs/face"]
+    monkeypatch.setattr(sys, "argv", flags + ["--max-updates", "1"])
+    cli.main()
+    (args,) = calls
+    assert (args.config, args.output, args.device, args.max_updates) == (
+        "configs/face.json",
+        "runs/face",
+        "cuda",
+        1,
+    )
+    monkeypatch.setattr(sys, "argv", flags + ["--max-updates", "0"])
+    with pytest.raises(SystemExit):
+        cli.main()
+    assert len(calls) == 1

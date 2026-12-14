@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from pdgan_pconv.data import MAX_RECORD_BYTES
+from pdgan_data.data import MAX_RECORD_BYTES
 
 EXTENSIONS = {".bmp", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}
 

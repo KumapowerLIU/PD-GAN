@@ -16,7 +16,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from pdgan_pconv.data import EpochMicrobatches, IndexedImages
+from pdgan_data.data import EpochMicrobatches, IndexedImages
 
 from .checkpoint import atomic_json, restore, save, source_signature
 from .completed_hinge import CompletedHingeObjective
@@ -52,18 +52,8 @@ def make_dataset(config, validation=False):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", required=True, help="Training recipe in JSON format")
-    parser.add_argument("--output", required=True, help="Run directory")
-    parser.add_argument("--resume", help="Path to the run's latest.pt")
-    parser.add_argument(
-        "--max-updates", type=int, help="Stop and save after this many additional updates"
-    )
-    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
-    args = parser.parse_args()
-    if args.max_updates is not None and args.max_updates < 1:
-        parser.error("--max-updates must be positive")
+def run(args: argparse.Namespace):
+    """Execute the configuration selected by the command-line interface."""
     config = Config.load(args.config)
     if Path(config.train_manifest).resolve() == Path(config.validation_manifest).resolve():
         raise ValueError("Use separate training and validation manifests")
@@ -280,7 +270,3 @@ def main():
         raise
     finally:
         lock.close()
-
-
-if __name__ == "__main__":
-    main()

@@ -32,13 +32,13 @@ Choose one recipe. Each command uses the first GPU visible to the process.
 
 ```bash
 # General
-CUDA_VISIBLE_DEVICES=0 python -m pdgan_stage2.completed_train \
+CUDA_VISIBLE_DEVICES=0 pdgan train \
   --config configs/general.json --output runs/general
 ```
 
 ```bash
 # Face
-CUDA_VISIBLE_DEVICES=0 python -m pdgan_stage2.completed_train \
+CUDA_VISIBLE_DEVICES=0 pdgan train \
   --config configs/face.json --output runs/face
 ```
 
@@ -92,7 +92,7 @@ The hinge stops rewarding additional distance once a pair reaches the margin. LP
 Use Ctrl+C or SIGTERM to request a clean stop. The trainer finishes the current update before saving. Resume with the same configuration, source files, manifests and prepared LPIPS weights.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python -m pdgan_stage2.completed_train \
+CUDA_VISIBLE_DEVICES=0 pdgan train \
   --config configs/general.json --output runs/general \
   --resume runs/general/latest.pt
 ```

@@ -6,4 +6,4 @@ The coarse network and its weights come from [Coherent Semantic Attention for Im
 
 The decoder layout draws on [SPADE](https://github.com/NVlabs/SPADE). Training uses [LPIPS](https://github.com/richzhang/PerceptualSimilarity) with an AlexNet backbone. Preparing the optional portrait annotations uses [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet). Their pretrained files are obtained separately and are not part of the inference bundles.
 
-[Sample image credits](https://github.com/KumapowerLIU/PD-GAN/blob/codex/modern-pytorch/examples/README.md) include the public CSA and MEDFE demo galleries, Rachel Michetti and NASA. Generated faces illustrate possible completions and do not establish a person's appearance.
+The gallery uses public domain photographs from the National Park Service and NASA. See [sample images and credits](https://github.com/KumapowerLIU/PD-GAN/blob/main/examples/README.md) for sources and authors. Generated expressions are synthetic. No endorsement by the people pictured or either agency is implied.

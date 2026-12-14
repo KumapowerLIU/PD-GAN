@@ -12,9 +12,9 @@ Hongyu Liu · Ziyu Wan · Wei Huang · Yibing Song · Xintong Han · Jing Liao
 
 </div>
 
-![Three masked inputs and four completions each. The coastline and coffee use General. The portrait uses Face.](docs/assets/pdgan-preview.png)
+![Four consecutive completions of a mountain ridge, a sandstone arch and two masked portraits](docs/assets/pdgan-preview.png)
 
-*One mask, four consecutive seeds. Look at the curve of the shoreline, the foam in the cup and the eyes in the portrait. [Images, masks, seeds and credits](examples/README.md).*
+*Each row keeps the image and mask fixed. Compare the mountain skyline, the shape of the arch and the expressions in the two portraits. [Images, masks, seeds and credits](examples/README.md).*
 
 PD-GAN fills a missing region in several plausible ways. It keeps the visible pixels fixed and uses a random vector to vary the content inside the hole. This release includes two trained models, an interactive editor, and the training and inference code for both models.
 
@@ -41,11 +41,11 @@ source .venv/bin/activate
 python -m pip install -e .
 
 pdgan infer --model general \
-  --image examples/coastbrush.png --mask examples/coastbrush-mask.png \
-  --seed 120 --count 4 --output outputs/coast
+  --image examples/ridge.png --mask examples/ridge-mask.png \
+  --seed 1404 --count 4 --output outputs/ridge
 ```
 
-The first run downloads and verifies the chosen weights. The example writes four PNGs for seeds 120–123. Add `--device cuda` for GPU inference. To work offline, use `--model /path/to/pdgan-general.safetensors` or point `PDGAN_WEIGHTS_DIR` to the folder containing the named files.
+The first run downloads and verifies the chosen weights. The example writes four PNGs for seeds 1404–1407. Add `--device cuda` for GPU inference. To work offline, use `--model /path/to/pdgan-general.safetensors` or point `PDGAN_WEIGHTS_DIR` to the folder containing the named files.
 
 **White fills, black keeps.** Supply an image and mask with matching dimensions. The model resizes RGB to 256 × 256 with bicubic interpolation and the mask with nearest-neighbor interpolation. Values of 128 or higher mark holes. The output copies every visible pixel from that resized RGB input.
 
@@ -57,9 +57,9 @@ from PIL import Image
 from pdgan import load_model
 
 model = load_model("face", device="cpu")
-image = Image.open("examples/astronauteyes.png")
-mask = Image.open("examples/astronauteyes-mask.png")
-for seed, result in enumerate(model.generate(image, mask, seed=145, count=4), 145):
+image = Image.open("examples/smile.png")
+mask = Image.open("examples/smile-mask.png")
+for seed, result in enumerate(model.generate(image, mask, seed=7148, count=4), 7148):
     result.save(f"portrait-{seed}.png")
 ```
 
@@ -78,7 +78,7 @@ Open [localhost:7860](http://127.0.0.1:7860) in a browser.
 
 [![PD-GAN pipeline with a frozen CSA prior, seven decoder blocks, multi-scale latent injection, hard and soft SPDNorm, and three generated samples](docs/assets/pdgan-pipeline.png)](docs/assets/pdgan-pipeline.svg)
 
-*The coastline example follows a single mask through the network. The diagram shows the coarse prediction composited for display. Each decoder block receives the raw prediction and the visibility mask. [Full-size vector figure](docs/assets/pdgan-pipeline.svg).*
+*The sunset ridge example follows a single mask through the network. The diagram shows the coarse prediction composited for display. Each decoder block receives the raw prediction and the visibility mask. [Full-size vector figure](docs/assets/pdgan-pipeline.svg).*
 
 1. **Predict the structure.** A frozen [CSA stage-one network](https://github.com/KumapowerLIU/CSA-inpainting) at step 156,181 estimates a coarse RGB image once per masked input.
 2. **Sample a completion.** A 128-dimensional Gaussian vector initializes an 8 × 8 feature map. Seven residual blocks bring it to 256 × 256. The same vector also modulates features inside the hole at 16, 32 and 64 pixels.

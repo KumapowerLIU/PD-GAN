@@ -20,7 +20,7 @@ from pdgan.inference import _composite, _prepare
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 ASSETS = ROOT / "docs" / "assets"
-HIGHLIGHTS = ("Coastline", "Coffee", "Astronaut")
+HIGHLIGHTS = ("Sunset ridge", "Sandstone arch", "A smile", "Side light")
 
 
 def montage(rows: list[list[Image.Image]]) -> Image.Image:
@@ -66,7 +66,7 @@ def main(device: str):
             masked = Image.composite(white, image, mask)
             outputs = model.generate(image, mask, seed=s["seed"], count=4)
             rows.append([masked, *outputs])
-            if title == "Coastline":
+            if title == HIGHLIGHTS[0]:
                 rgb, valid = _prepare(image, mask, model.device)
                 prior = _composite(model.prior(rgb, valid), rgb, valid)
                 for name, tile in zip(

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdgan-inpainting"
+version = "1.0.0"
+description = "Diverse image inpainting with spatially probabilistic diversity normalization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26,<3",
+  "Pillow>=10.1",
+  "torch>=2.6",
+  "safetensors>=0.5",
+  "huggingface_hub>=1.0,<3",
+]
+
+[project.optional-dependencies]
+train = ["torchvision>=0.21", "lpips==0.1.4"]
+face = ["opencv-python-headless>=4.10"]
+demo = ["gradio==6.31.0"]
+test = ["pytest>=8", "ruff>=0.11"]
+
+[project.scripts]
+pdgan = "pdgan.cli:main"
+
+[project.urls]
+Source = "https://github.com/KumapowerLIU/PD-GAN"
+Weights = "https://huggingface.co/KumaPower/PD-GAN"
+Demo = "https://huggingface.co/spaces/KumaPower/PD-GAN-Studio"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100

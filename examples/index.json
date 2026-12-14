@@ -1,0 +1,44 @@
+[
+  {
+    "label": "Coastline",
+    "image": "coastbrush.png",
+    "mask": "coastbrush-mask.png",
+    "seed": 120,
+    "model": "general"
+  },
+  {
+    "label": "Coffee",
+    "image": "coffee.png",
+    "mask": "coffee-mask.png",
+    "seed": 42,
+    "model": "general"
+  },
+  {
+    "label": "Village",
+    "image": "village.png",
+    "mask": "village-mask.png",
+    "seed": 11,
+    "model": "general"
+  },
+  {
+    "label": "Tree frog",
+    "image": "frog.png",
+    "mask": "frog-mask.png",
+    "seed": 120,
+    "model": "general"
+  },
+  {
+    "label": "Portrait",
+    "image": "portraitnose.png",
+    "mask": "portraitnose-mask.png",
+    "seed": 27,
+    "model": "face"
+  },
+  {
+    "label": "Astronaut",
+    "image": "astronauteyes.png",
+    "mask": "astronauteyes-mask.png",
+    "seed": 145,
+    "model": "face"
+  }
+]

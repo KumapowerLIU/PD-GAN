@@ -1,2 +1,0 @@
-def SPDNorm():
-    return None

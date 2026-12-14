@@ -1,0 +1,8 @@
+gradio==6.31.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu ; sys_platform == "linux" and platform_machine == "x86_64"
+torch==2.8.0 ; sys_platform != "linux" or platform_machine != "x86_64"
+Pillow>=10.1
+numpy>=1.26,<3
+safetensors>=0.5
+huggingface_hub>=1.16,<3
